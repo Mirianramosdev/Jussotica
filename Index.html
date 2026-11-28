@@ -1,0 +1,2977 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Jussotica — elegância, cuidado e qualidade em cada detalhe.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Jussotica | Elegância em cada detalhe</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --olive:#73794e;
+  --olive-dark:#454b32;
+  --olive-light:#a7aa83;
+  --gold:#b99a61;
+  --black:#20211d;
+  --gray:#77786f;
+  --cream:#f7f6f1;
+  --white:#fff;
+  --line:#e9e8e1;
+  --shadow:0 15px 45px rgba(36,38,27,.09);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:100px;
+}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  color:var(--black);
+  background:white;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:url("https://i.postimg.cc/hjzX4CGS/IMG-3660.png");
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:min(78vw,760px);
+  opacity:.035;
+  pointer-events:none;
+  z-index:-1;
+}
+
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+img{max-width:100%;display:block}
+
+[hidden]{display:none!important}
+
+.container{width:min(1160px,90%);margin:auto}
+.section{padding:95px 0}
+
+.eyebrow{
+  color:var(--olive);
+  font-size:.72rem;
+  font-weight:700;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:13px;
+}
+
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,4vw,3.2rem);
+  line-height:1.15;
+  font-weight:600;
+}
+
+.section-description{
+  max-width:620px;
+  color:var(--gray);
+  margin:17px auto 0;
+  font-size:.98rem;
+}
+
+.center{text-align:center}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid var(--olive);
+  background:var(--olive);
+  color:white;
+  padding:15px 25px;
+  border-radius:3px;
+  font-size:.78rem;
+  font-weight:700;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  transition:background .25s,border-color .25s,transform .25s,box-shadow .25s;
+}
+
+.btn:hover{
+  background:var(--olive-dark);
+  border-color:var(--olive-dark);
+  transform:translateY(-3px);
+  box-shadow:0 8px 20px rgba(69,75,50,.16);
+}
+
+.btn-outline{
+  background:transparent;
+  color:var(--olive);
+}
+
+.btn-outline:hover{color:white}
+
+/* ANIMAÇÕES */
+
+.reveal{opacity:1;transform:none}
+
+.reveal.reveal-pending{
+  opacity:0;
+  transform:translateY(22px);
+}
+
+.reveal.is-visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.reveal-delay-1{transition-delay:.12s}
+.reveal-delay-2{transition-delay:.22s}
+.reveal-delay-3{transition-delay:.32s}
+
+@keyframes heroEntrance{
+  from{opacity:0;transform:translateY(24px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes imageEntrance{
+  from{opacity:0;transform:scale(1.035)}
+  to{opacity:1;transform:scale(1)}
+}
+
+.hero-copy{animation:heroEntrance .9s ease both}
+.hero-image{animation:imageEntrance 1.1s ease both}
+
+/* CABEÇALHO */
+
+header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(255,255,255,.97);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  transition:box-shadow .3s;
+}
+
+header.scrolled{
+  box-shadow:0 5px 25px rgba(0,0,0,.055);
+}
+
+.header-main{
+  min-height:88px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+}
+
+.logo{
+  width:200px;
+  height:70px;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+}
+
+.logo img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  background:transparent;
+}
+
+nav{
+  display:flex;
+  align-items:center;
+  gap:23px;
+}
+
+nav a{
+  font-size:.76rem;
+  font-weight:600;
+  color:#45463e;
+  transition:color .2s;
+  position:relative;
+}
+
+nav a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-6px;
+  width:0;
+  height:1px;
+  background:var(--gold);
+  transition:width .25s;
+}
+
+nav a:hover{color:var(--olive)}
+nav a:hover::after{width:100%}
+
+.header-action{
+  padding:12px 17px;
+  font-size:.68rem;
+}
+
+.menu-toggle{
+  display:none;
+  background:none;
+  border:0;
+  color:var(--black);
+  font-size:1.6rem;
+}
+
+/* MARCAS */
+
+.brand-strip{
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  overflow:hidden;
+  background:white;
+  padding:13px 0;
+}
+
+.brand-track{
+  display:flex;
+  align-items:center;
+  width:max-content;
+  animation:marquee 34s linear infinite;
+}
+
+.brand-strip:hover .brand-track{
+  animation-play-state:paused;
+}
+
+.brand-item{
+  min-width:130px;
+  width:130px;
+  height:48px;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 15px;
+  border-right:1px solid var(--line);
+}
+
+.brand-item img{
+  max-width:110px;
+  max-height:36px;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+}
+
+@keyframes marquee{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+
+/* HERO */
+
+.hero{
+  min-height:610px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:45px;
+  padding:65px 0 75px;
+}
+
+.hero-copy{max-width:540px}
+
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3rem,6vw,5.4rem);
+  line-height:1.02;
+  font-weight:500;
+  letter-spacing:-2px;
+}
+
+.hero h1 span{color:var(--olive)}
+
+.hero-copy p{
+  color:var(--gray);
+  max-width:440px;
+  margin:25px 0 30px;
+  font-size:1rem;
+}
+
+.hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+.hero-image{
+  height:490px;
+  position:relative;
+  overflow:hidden;
+  background:var(--cream);
+}
+
+.hero-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .8s ease;
+}
+
+.hero-image:hover img{transform:scale(1.035)}
+
+/* DIFERENCIAIS */
+
+.benefits{
+  background:var(--olive-dark);
+  color:white;
+  padding:25px 0;
+}
+
+.benefit-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+}
+
+.benefit{
+  text-align:center;
+  padding:5px 15px;
+  border-right:1px solid rgba(255,255,255,.2);
+}
+
+.benefit:last-child{border:0}
+
+.benefit strong{
+  display:block;
+  font-family:'Playfair Display',serif;
+  font-size:1.15rem;
+  font-weight:500;
+}
+
+.benefit span{
+  font-size:.75rem;
+  color:#d8d9ce;
+}
+
+/* SOBRE */
+
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:75px;
+  align-items:center;
+}
+
+.about-image{
+  height:460px;
+  overflow:hidden;
+  background:var(--cream);
+}
+
+.about-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .8s ease;
+}
+
+.about-image:hover img{transform:scale(1.035)}
+
+.about-copy p{
+  color:var(--gray);
+  margin-top:18px;
+}
+
+.about-detail{
+  border-left:2px solid var(--gold);
+  padding-left:20px;
+  margin-top:28px;
+  color:var(--olive-dark);
+  font-family:'Playfair Display',serif;
+  font-size:1.2rem;
+}
+
+/* CATEGORIAS */
+
+.categories-section{background:var(--cream)}
+
+.category-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+  margin-top:42px;
+}
+
+.category-card{
+  display:block;
+  width:100%;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:white;
+  overflow:hidden;
+  box-shadow:0 5px 20px rgba(0,0,0,.035);
+  transition:transform .35s,box-shadow .35s;
+  text-align:left;
+  color:var(--black);
+}
+
+.category-card:hover{
+  transform:translateY(-7px);
+  box-shadow:var(--shadow);
+}
+
+.category-card:focus-visible{
+  outline:2px solid var(--olive);
+  outline-offset:4px;
+}
+
+.category-card img{
+  width:100%;
+  height:230px;
+  object-fit:cover;
+  transition:transform .6s ease;
+}
+
+.category-card:hover img{transform:scale(1.055)}
+
+.category-info{padding:18px 17px 21px}
+
+.category-info h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.12rem;
+  font-weight:600;
+}
+
+.category-info p{
+  font-size:.76rem;
+  color:var(--gray);
+  margin-top:5px;
+}
+
+.category-hint{
+  display:block;
+  margin-top:10px;
+  color:var(--olive);
+  font-size:.68rem;
+  font-weight:700;
+  letter-spacing:.5px;
+  text-transform:uppercase;
+}
+
+/* EXPERIÊNCIA */
+
+.experience-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:30px;
+  margin-top:45px;
+}
+
+.experience-card{
+  padding:30px 25px;
+  border-top:2px solid var(--gold);
+  background:white;
+  box-shadow:0 8px 30px rgba(0,0,0,.045);
+  transition:transform .3s,box-shadow .3s;
+}
+
+.experience-card:hover{
+  transform:translateY(-6px);
+  box-shadow:var(--shadow);
+}
+
+.experience-number{
+  color:var(--olive-light);
+  font-family:'Playfair Display',serif;
+  font-size:2rem;
+}
+
+.experience-card h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.3rem;
+  margin:8px 0;
+}
+
+.experience-card p{
+  font-size:.85rem;
+  color:var(--gray);
+}
+
+/* CHAMADA */
+
+.contact-banner{
+  background:var(--olive);
+  color:white;
+  padding:65px 0;
+}
+
+.contact-banner-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:30px;
+}
+
+.contact-banner h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,4vw,3rem);
+  font-weight:500;
+  line-height:1.15;
+}
+
+.contact-banner p{
+  color:#ecece2;
+  margin-top:10px;
+}
+
+.contact-banner .btn{
+  background:white;
+  color:var(--olive-dark);
+  border-color:white;
+}
+
+.contact-banner .btn:hover{background:var(--cream)}
+
+/* EQUIPE */
+
+.team-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+  margin-top:45px;
+}
+
+.team-card{
+  text-align:center;
+  padding:27px 15px;
+  background:white;
+  border:1px solid var(--line);
+  transition:transform .3s,box-shadow .3s;
+}
+
+.team-card:hover{
+  box-shadow:var(--shadow);
+  transform:translateY(-5px);
+}
+
+.team-photo{
+  width:145px;
+  height:145px;
+  border-radius:50%;
+  overflow:hidden;
+  margin:0 auto 17px;
+  border:4px solid #eeeee7;
+  background:var(--cream);
+}
+
+.team-photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .5s;
+}
+
+.team-card:hover .team-photo img{transform:scale(1.07)}
+
+.team-card h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.2rem;
+}
+
+.team-card p{
+  color:var(--gray);
+  font-size:.76rem;
+  margin:4px 0 14px;
+}
+
+.team-card button{
+  border:0;
+  background:none;
+  color:var(--olive);
+  font-size:.75rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.8px;
+}
+
+.team-card button:hover{color:var(--gold)}
+
+.manager-card{
+  border-top:3px solid var(--gold);
+  background:#fbfaf6;
+}
+
+.manager-label{
+  display:inline-block;
+  padding:7px 12px;
+  background:#efeee5;
+  color:var(--olive-dark);
+  font-size:.67rem;
+  font-weight:700;
+  letter-spacing:.7px;
+  text-transform:uppercase;
+}
+
+/* LOCALIZAÇÃO */
+
+.location-section{background:var(--cream)}
+
+.location-grid{
+  display:grid;
+  grid-template-columns:.85fr 1.15fr;
+  gap:45px;
+  align-items:center;
+}
+
+.location-card{
+  background:white;
+  padding:30px;
+  box-shadow:var(--shadow);
+}
+
+.location-card h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.7rem;
+  margin-bottom:15px;
+}
+
+.location-card p{
+  color:var(--gray);
+  margin:10px 0;
+  font-size:.9rem;
+}
+
+.location-map{
+  width:100%;
+  height:390px;
+  overflow:hidden;
+  background:#e9e8e1;
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+  position:relative;
+}
+
+.location-map iframe{
+  width:100%;
+  height:100%;
+  display:block;
+  border:0;
+}
+
+.location-map-caption{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:15px;
+}
+
+.location-map-caption p{
+  font-size:.78rem;
+  color:var(--gray);
+}
+
+.location-map-caption a{
+  font-size:.75rem;
+  font-weight:700;
+  color:var(--olive);
+}
+
+.location-map-caption a:hover{color:var(--gold)}
+
+/* RODAPÉ */
+
+footer{
+  background:#20211d;
+  color:white;
+  padding:45px 0 25px;
+}
+
+.footer-grid{
+  display:grid;
+  grid-template-columns:1.4fr 1fr 1fr;
+  gap:40px;
+  padding-bottom:35px;
+}
+
+footer h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.2rem;
+  margin-bottom:14px;
+  font-weight:500;
+}
+
+footer p,footer a{
+  font-size:.8rem;
+  color:#c7c8bd;
+}
+
+footer a:hover{color:white}
+
+.footer-links{
+  display:grid;
+  gap:8px;
+}
+
+.footer-bottom{
+  border-top:1px solid #414239;
+  padding-top:20px;
+  text-align:center;
+  color:#9d9e93;
+  font-size:.7rem;
+}
+
+/* MODAL */
+
+.modal-overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:rgba(20,21,17,.65);
+  padding:20px;
+  align-items:center;
+  justify-content:center;
+}
+
+.modal-overlay.active{display:flex}
+
+.modal{
+  width:min(650px,100%);
+  max-height:90vh;
+  overflow-y:auto;
+  background:white;
+  padding:35px;
+  position:relative;
+  box-shadow:0 20px 70px rgba(0,0,0,.2);
+  animation:modalEntrance .3s ease both;
+}
+
+@keyframes modalEntrance{
+  from{opacity:0;transform:translateY(15px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+.modal-close{
+  position:absolute;
+  top:13px;
+  right:17px;
+  border:0;
+  background:none;
+  font-size:1.7rem;
+  color:var(--gray);
+}
+
+.modal h2{
+  font-family:'Playfair Display',serif;
+  font-size:2rem;
+  padding-right:25px;
+}
+
+.modal-subtitle{
+  color:var(--gray);
+  font-size:.85rem;
+  margin:8px 0 23px;
+}
+
+.sales-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+
+.sales-option{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:12px;
+  border:1px solid var(--line);
+  background:white;
+  text-align:left;
+  transition:border-color .2s,background .2s,transform .2s;
+}
+
+.sales-option:hover{
+  border-color:var(--olive);
+  background:var(--cream);
+  transform:translateY(-2px);
+}
+
+.sales-option img{
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  object-fit:cover;
+  flex-shrink:0;
+}
+
+.sales-option strong{
+  display:block;
+  font-size:.9rem;
+}
+
+.sales-option span{
+  font-size:.7rem;
+  color:var(--gray);
+}
+
+.form-group{margin:17px 0}
+
+.form-group label{
+  display:block;
+  font-size:.8rem;
+  font-weight:700;
+  margin-bottom:8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+  width:100%;
+  border:1px solid #dcdcd3;
+  padding:13px;
+  font:inherit;
+  font-size:.85rem;
+  background:white;
+  border-radius:2px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+  outline:1px solid var(--olive);
+  border-color:var(--olive);
+}
+
+.modal-actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:22px;
+}
+
+.modal-actions .btn{flex:1}
+
+.back-button{
+  background:transparent;
+  border:1px solid var(--line);
+  padding:13px 18px;
+  color:var(--gray);
+}
+
+.step-indicator{
+  color:var(--olive);
+  font-size:.7rem;
+  font-weight:700;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  margin-bottom:9px;
+}
+
+/* ASSISTENTE ANA */
+
+.assistant-button{
+  position:fixed;
+  right:23px;
+  bottom:23px;
+  z-index:80;
+  width:72px;
+  height:72px;
+  border-radius:50%;
+  border:3px solid white;
+  background:var(--olive-dark);
+  color:white;
+  box-shadow:0 8px 30px rgba(0,0,0,.2);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  transition:transform .25s,box-shadow .25s;
+  padding:0;
+}
+
+.assistant-button:hover{
+  transform:scale(1.07);
+  box-shadow:0 10px 35px rgba(0,0,0,.25);
+}
+
+.assistant-button img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:50%;
+}
+
+.assistant-initials{
+  font-family:'Playfair Display',serif;
+  font-size:1.1rem;
+}
+
+.assistant-panel{
+  display:none;
+  position:fixed;
+  right:23px;
+  bottom:108px;
+  z-index:80;
+  width:min(360px,calc(100vw - 35px));
+  background:white;
+  box-shadow:0 15px 50px rgba(0,0,0,.2);
+  border:1px solid var(--line);
+}
+
+.assistant-panel.active{
+  display:block;
+  animation:modalEntrance .3s ease both;
+}
+
+.assistant-head{
+  background:var(--olive-dark);
+  color:white;
+  padding:18px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.assistant-head strong{
+  font-family:'Playfair Display',serif;
+  font-size:1.15rem;
+}
+
+.assistant-head button{
+  background:none;
+  border:0;
+  color:white;
+  font-size:1.3rem;
+}
+
+.assistant-content{padding:20px}
+
+.assistant-content p{
+  font-size:.82rem;
+  color:var(--gray);
+  margin-bottom:15px;
+}
+
+.faq-list{display:grid;gap:8px}
+
+.faq-list button{
+  text-align:left;
+  padding:12px;
+  background:var(--cream);
+  border:1px solid var(--line);
+  font-size:.78rem;
+  color:var(--black);
+}
+
+.faq-list button:hover{
+  border-color:var(--olive);
+  color:var(--olive);
+  background:#f0f0e8;
+}
+
+.faq-answer{
+  display:none;
+  font-size:.82rem;
+  color:#55564e;
+  line-height:1.7;
+  padding:15px;
+  background:var(--cream);
+}
+
+.faq-answer.active{display:block}
+
+.assistant-back{
+  margin-top:12px;
+  background:none;
+  border:0;
+  color:var(--olive);
+  font-weight:700;
+  font-size:.76rem;
+}
+
+.assistant-whatsapp{
+  display:block;
+  margin-top:15px;
+  padding:12px;
+  text-align:center;
+  background:var(--olive);
+  color:white;
+  font-size:.75rem;
+  font-weight:700;
+  border:0;
+  width:100%;
+}
+
+.assistant-whatsapp:hover{background:var(--olive-dark)}
+
+/* ACESSIBILIDADE */
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+
+  *,*::before,*::after{
+    animation:none!important;
+    transition:none!important;
+  }
+
+  .reveal{
+    opacity:1!important;
+    transform:none!important;
+  }
+}
+
+/* RESPONSIVIDADE */
+
+@media(max-width:900px){
+  nav{gap:13px}
+  nav a{font-size:.68rem}
+  .header-action{display:none}
+  .hero{min-height:auto;gap:25px}
+  .hero-image{height:390px}
+  .category-grid{grid-template-columns:repeat(2,1fr)}
+  .team-grid{grid-template-columns:repeat(2,1fr)}
+  .location-grid{gap:25px}
+}
+
+@media(max-width:650px){
+  .section{padding:70px 0}
+  .header-main{min-height:72px}
+  .logo{width:155px;height:55px}
+  .menu-toggle{display:block}
+
+  nav{
+    display:none;
+    position:absolute;
+    top:72px;
+    left:0;
+    right:0;
+    background:white;
+    padding:20px 5%;
+    border-bottom:1px solid var(--line);
+    flex-direction:column;
+    align-items:flex-start;
+    gap:18px;
+  }
+
+  nav.open{display:flex}
+  nav a{font-size:.82rem}
+
+  .hero{
+    grid-template-columns:1fr;
+    padding:55px 0;
+  }
+
+  .hero h1{font-size:3.5rem}
+  .hero-image{height:350px;order:-1}
+
+  .benefit-grid{
+    grid-template-columns:1fr;
+    gap:17px;
+  }
+
+  .benefit{
+    border-right:0;
+    border-bottom:1px solid rgba(255,255,255,.2);
+    padding-bottom:15px;
+  }
+
+  .benefit:last-child{
+    border:0;
+    padding-bottom:0;
+  }
+
+  .about-grid,.location-grid{
+    grid-template-columns:1fr;
+    gap:30px;
+  }
+
+  .about-image{height:330px}
+  .category-grid{gap:11px}
+  .category-card img{height:170px}
+  .category-info{padding:13px}
+  .category-info h3{font-size:1rem}
+
+  .experience-grid{
+    grid-template-columns:1fr;
+    gap:15px;
+  }
+
+  .contact-banner-inner{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .team-grid{gap:12px}
+  .team-card{padding:18px 8px}
+  .team-photo{width:112px;height:112px}
+  .team-card h3{font-size:1rem}
+
+  .location-map{height:310px}
+  .location-card{padding:25px}
+
+  .footer-grid{
+    grid-template-columns:1fr;
+    gap:25px;
+  }
+
+  .modal{padding:27px 20px}
+  .sales-grid{grid-template-columns:1fr}
+
+  .assistant-button{
+    width:62px;
+    height:62px;
+    right:15px;
+    bottom:15px;
+  }
+
+  .assistant-panel{
+    right:15px;
+    bottom:88px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header id="siteHeader">
+  <div class="container header-main">
+
+    <a href="#inicio" class="logo" aria-label="Jussotica - início">
+      <img
+        src="https://i.postimg.cc/3RgpXKs0/a-clean-white-background-with-a-high-resolution-ve.png"
+        alt="Jussotica"
+      >
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
+
+    <nav id="mainNav">
+      <a href="#inicio">Início</a>
+      <a href="#sobre">Nossa história</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#experiencia">Diferenciais</a>
+      <a href="#equipe">Equipe</a>
+      <a href="#localizacao">Localização</a>
+    </nav>
+
+    <button class="btn header-action" type="button" onclick="openSalesModal()">
+      Fale com uma vendedora
+    </button>
+
+  </div>
+</header>
+
+<!-- LETREIRO DE MARCAS -->
+<div class="brand-strip">
+  <div class="brand-track">
+
+    <div class="brand-item">
+      <img src="https://i.postimg.cc/9QbFPnmQ/IMG-0089.png" alt="Marca 01">
+    </div>
+    <div class="brand-item">
+      <img src="https://i.postimg.cc/pTX0hy0p/IMG-0092.png" alt="Marca 02">
+    </div>
+    <div class="brand-item">
+      <img src="https://i.postimg.cc/T25sr5dk/IMG-0093.png" alt="Marca 03">
+    </div>
+    <div class="brand-item">
+      <img src="LINK-DA-IMAGEM-04" alt="Marca 04">
+    </div>
+    <div class="brand-item">
+      <img src="LINK-DA-IMAGEM-05" alt="Marca 05">
+    </div>
+    <div class="brand-item">
+      <img src="LINK-DA-IMAGEM-06" alt="Marca 06">
+    </div>
+
+    <div class="brand-item">
+      <img src="https://i.postimg.cc/9QbFPnmQ/IMG-0089.png" alt="Marca 01">
+    </div>
+    <div class="brand-item">
+      <img src="https://i.postimg.cc/pTX0hy0p/IMG-0092.png" alt="Marca 02">
+    </div>
+    <div class="brand-item">
+      <img src="https://i.postimg.cc/T25sr5dk/IMG-0093.png" alt="Marca 03">
+    </div>
+    <div class="brand-item">
+      <img src="LINK-DA-IMAGEM-04" alt="Marca 04">
+    </div>
+    <div class="brand-item">
+      <img src="LINK-DA-IMAGEM-05" alt="Marca 05">
+    </div>
+    <div class="brand-item">
+      <img src="LINK-DA-IMAGEM-06" alt="Marca 06">
+    </div>
+
+  </div>
+</div>
+
+<main>
+
+<!-- INÍCIO -->
+<section class="container hero" id="inicio">
+
+  <div class="hero-copy">
+    <div class="eyebrow">Estilo, cuidado e personalidade</div>
+    <h1>Elegância em <span>cada detalhe.</span></h1>
+
+    <p>
+      Mais do que acessórios, uma experiência de estilo.
+      Descubra uma seleção especial de produtos pensados
+      para valorizar sua personalidade.
+    </p>
+
+    <div class="hero-actions">
+      <button class="btn" type="button" onclick="openSalesModal()">
+        Fale com uma vendedora
+      </button>
+
+      <a href="#produtos" class="btn btn-outline">
+        Conheça nossos produtos
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-image">
+    <img
+      src="https://i.postimg.cc/RCgxMwYD/IMG-0020.jpg"
+      alt="Óculos de sol elegantes"
+    >
+  </div>
+
+</section>
+
+<!-- DIFERENCIAIS -->
+<section class="benefits">
+  <div class="container benefit-grid">
+
+    <div class="benefit">
+      <strong>Atendimento especial</strong>
+      <span>Uma equipe preparada para orientar você.</span>
+    </div>
+
+    <div class="benefit">
+      <strong>Seleção exclusiva</strong>
+      <span>Produtos escolhidos com atenção aos detalhes.</span>
+    </div>
+
+    <div class="benefit">
+      <strong>Estilo e qualidade</strong>
+      <span>Uma experiência que vai além da compra.</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="section container" id="sobre">
+
+  <div class="about-grid">
+
+    <div class="about-image">
+      <img
+        src="https://i.postimg.cc/jjHckR7y/69a27eb3-99cc-4f94-87e2-4c1746f9a7d5.jpg"
+        alt="Coleção de óculos"
+      >
+    </div>
+
+    <div class="about-copy">
+      <div class="eyebrow">Conheça a Jussotica</div>
+
+      <h2 class="section-title">
+        Uma experiência pensada para você.
+      </h2>
+
+      <p>
+        Acreditamos que cada detalhe transmite personalidade.
+        Por isso, reunimos produtos que combinam estilo,
+        qualidade e cuidado em uma experiência de atendimento
+        próxima e especial.
+      </p>
+
+      <p>
+        Nossa equipe está pronta para ajudar você a encontrar
+        aquilo que combina com seu momento, suas escolhas
+        e seu jeito de ser.
+      </p>
+
+      <div class="about-detail">
+        "Seu estilo merece atenção aos detalhes."
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- PRODUTOS -->
+<section class="section categories-section" id="produtos">
+
+  <div class="container">
+
+    <div class="center">
+      <div class="eyebrow">Nosso universo</div>
+
+      <h2 class="section-title">
+        Encontre o que combina com você.
+      </h2>
+
+      <p class="section-description">
+        Uma variedade de produtos para acompanhar seu estilo
+        em diferentes momentos.
+      </p>
+    </div>
+
+    <div class="category-grid">
+
+      <button class="category-card" type="button" data-category="Óculos de sol">
+        <img src="https://i.postimg.cc/qqz80rzm/b01a5358-c276-4db9-9b50-59eae15533f5.jpg" alt="Óculos de sol">
+        <div class="category-info">
+          <h3>Óculos de sol</h3>
+          <p>Estilo e proteção para seus dias.</p>
+          <span class="category-hint">Consultar atendimento</span>
+        </div>
+      </button>
+
+      <button class="category-card" type="button" data-category="Óculos de grau">
+        <img src="https://i.postimg.cc/jjHckR7y/69a27eb3-99cc-4f94-87e2-4c1746f9a7d5.jpg" alt="Óculos de grau">
+        <div class="category-info">
+          <h3>Óculos de grau</h3>
+          <p>Conforto visual e personalidade.</p>
+          <span class="category-hint">Consultar atendimento</span>
+        </div>
+      </button>
+
+      <button class="category-card" type="button" data-category="Acessórios">
+        <img src="https://i.postimg.cc/Y0rpZNCH/dc827a58-d46e-47a2-b465-71a4e3d803a5.jpg" alt="Acessórios">
+        <div class="category-info">
+          <h3>Acessórios</h3>
+          <p>Detalhes que completam seu visual.</p>
+          <span class="category-hint">Consultar atendimento</span>
+        </div>
+      </button>
+
+      <button class="category-card" type="button" data-category="Joias e semijoias">
+        <img src="https://i.postimg.cc/vHPBRKnW/97025f66-c4ea-4b82-8718-637e023ef392.jpg" alt="Joias">
+        <div class="category-info">
+          <h3>Joias e semijoias</h3>
+          <p>Elegância em todos os momentos.</p>
+          <span class="category-hint">Consultar atendimento</span>
+        </div>
+      </button>
+
+      <button class="category-card" type="button" data-category="Relógios">
+        <img src="https://i.postimg.cc/c47RQ0PV/463f7922-488f-4143-b693-fccc4b6a3daf.jpg" alt="Relógios">
+        <div class="category-info">
+          <h3>Relógios</h3>
+          <p>Funcionalidade e sofisticação.</p>
+          <span class="category-hint">Consultar atendimento</span>
+        </div>
+      </button>
+
+      <button class="category-card" type="button" data-category="Bolsas">
+        <img src="https://i.postimg.cc/8cQv604v/68ecf6aa-585c-45fc-92f4-3caafcde6d66.jpg" alt="Bolsas">
+        <div class="category-info">
+          <h3>Bolsas</h3>
+          <p>Praticidade com personalidade.</p>
+          <span class="category-hint">Consultar atendimento</span>
+        </div>
+      </button>
+
+      <button class="category-card" type="button" data-category="Moda esportiva">
+        <img src="https://i.postimg.cc/6pjG03cP/4821d8f5-9b72-417f-a080-1daa3b9a76d1.jpg" alt="Moda esportiva">
+        <div class="category-info">
+          <h3>Moda esportiva</h3>
+          <p>Opções femininas e masculinas.</p>
+          <span class="category-hint">Consultar atendimento</span>
+        </div>
+      </button>
+
+      <button class="category-card" type="button" data-category="Perfumes importados">
+        <img src="https://i.postimg.cc/15yn16Y7/b0a16a1a-cb8f-4707-81fc-792792646079.jpg" alt="Perfumes">
+        <div class="category-info">
+          <h3>Perfumes importados</h3>
+          <p>Fragrâncias originais e especiais.</p>
+          <span class="category-hint">Consultar atendimento</span>
+        </div>
+      </button>
+
+      <button class="category-card" type="button" data-category="Chimarrão">
+        <img src="https://i.postimg.cc/Lsgh3VnY/f95a2abd-d193-4197-b875-c81cb3072e61.jpg" alt="Chimarrão">
+        <div class="category-info">
+          <h3>Chimarrão</h3>
+          <p>Cuias, bombas e acessórios.</p>
+          <span class="category-hint">Consultar atendimento</span>
+        </div>
+      </button>
+
+      <button class="category-card" type="button" data-category="Lentes de contato">
+        <img src="https://i.postimg.cc/h46yCDyd/f5f68c56-d0c9-4dbf-b6f8-65921e31b194.jpg" alt="Lentes de contato">
+        <div class="category-info">
+          <h3>Lentes de contato</h3>
+          <p>Praticidade para sua rotina.</p>
+          <span class="category-hint">Consultar atendimento</span>
+        </div>
+      </button>
+
+      <button class="category-card" type="button" data-category="Presentes">
+        <img src="https://i.postimg.cc/25WhSYFS/a19bcef7-e1fe-484b-a3cb-d18d373bdbee.jpg" alt="Presentes">
+        <div class="category-info">
+          <h3>Presentes</h3>
+          <p>Opções para surpreender.</p>
+          <span class="category-hint">Consultar atendimento</span>
+        </div>
+      </button>
+
+      <button class="category-card" type="button" data-category="Consertos e manutenção">
+        <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=650&q=80" alt="Manutenção de óculos">
+        <div class="category-info">
+          <h3>Consertos e manutenção</h3>
+          <p>Cuidado e atenção com seus óculos.</p>
+          <span class="category-hint">Consultar atendimento</span>
+        </div>
+      </button>
+
+    </div>
+  </div>
+
+</section>
+
+<!-- EXPERIÊNCIA -->
+<section class="section container" id="experiencia">
+
+  <div class="center">
+    <div class="eyebrow">Nosso compromisso</div>
+
+    <h2 class="section-title">
+      Mais do que comprar, sentir-se bem.
+    </h2>
+
+    <p class="section-description">
+      Cada atendimento é uma oportunidade de oferecer
+      cuidado, orientação e uma experiência especial.
+    </p>
+  </div>
+
+  <div class="experience-grid">
+
+    <article class="experience-card">
+      <div class="experience-number">01</div>
+      <h3>Atendimento próximo</h3>
+      <p>
+        Escutamos suas preferências para ajudar você
+        a encontrar a melhor opção.
+      </p>
+    </article>
+
+    <article class="experience-card">
+      <div class="experience-number">02</div>
+      <h3>Variedade</h3>
+      <p>
+        Produtos e acessórios para diferentes estilos,
+        necessidades e ocasiões.
+      </p>
+    </article>
+
+    <article class="experience-card">
+      <div class="experience-number">03</div>
+      <h3>Cuidado contínuo</h3>
+      <p>
+        Estamos disponíveis para orientar você
+        também depois da sua compra.
+      </p>
+    </article>
+
+  </div>
+
+</section>
+
+<!-- CHAMADA -->
+<section class="contact-banner">
+
+  <div class="container contact-banner-inner">
+
+    <div>
+      <h2>Vamos encontrar algo especial para você?</h2>
+      <p>Converse com nossa equipe e receba atendimento personalizado.</p>
+    </div>
+
+    <button class="btn" type="button" onclick="openSalesModal()">
+      Fale com uma vendedora
+    </button>
+
+  </div>
+
+</section>
+
+<!-- EQUIPE -->
+<section class="section container" id="equipe">
+
+  <div class="center">
+    <div class="eyebrow">Nossa equipe</div>
+
+    <h2 class="section-title">
+      Pessoas prontas para atender você.
+    </h2>
+
+    <p class="section-description">
+      Conheça nossa equipe e escolha o atendimento que deseja.
+    </p>
+  </div>
+
+  <div class="team-grid">
+
+    <article class="team-card">
+      <div class="team-photo">
+        <img src="https://i.postimg.cc/bJjGmxTn/IMG-2811.jpg" alt="Ana Júlia">
+      </div>
+      <h3>Ana Júlia</h3>
+      <p>Atendimento e vendas</p>
+      <button type="button" onclick="chooseSalesperson('Ana Júlia')">
+        Falar com Ana Júlia
+      </button>
+    </article>
+
+    <article class="team-card">
+      <div class="team-photo">
+        <img src="https://i.postimg.cc/XqLyGr9N/IMG-2825.jpg" alt="Ana Lívia">
+      </div>
+      <h3>Ana Lívia</h3>
+      <p>Atendimento e vendas</p>
+      <button type="button" onclick="chooseSalesperson('Ana Lívia')">
+        Falar com Ana Lívia
+      </button>
+    </article>
+
+    <article class="team-card">
+      <div class="team-photo">
+        <img src="https://i.postimg.cc/y8MWNm2w/IMG-2823.jpg" alt="Alessandra">
+      </div>
+      <h3>Alessandra</h3>
+      <p>Atendimento e vendas</p>
+      <button type="button" onclick="chooseSalesperson('Alessandra')">
+        Falar com Alessandra
+      </button>
+    </article>
+
+    <article class="team-card">
+      <div class="team-photo">
+        <img src="https://i.postimg.cc/htdPNJh7/IMG-2812.jpg" alt="Regiane">
+      </div>
+      <h3>Regiane</h3>
+      <p>Técnica óptica e vendas</p>
+      <button type="button" onclick="chooseSalesperson('Regiane')">
+        Falar com Regiane
+      </button>
+    </article>
+
+    <article class="team-card manager-card">
+      <div class="team-photo">
+        <img src="https://i.postimg.cc/N0kSV39f/IMG-3683.jpg" alt="Nathália, gerente e técnica óptica responsável">
+      </div>
+      <h3>Nathália</h3>
+      <p>Gerente e Técnica Óptica Responsável da Jussotica</p>
+      <span class="manager-label">Gestão e responsabilidade técnica</span>
+    </article>
+
+    <article class="team-card">
+      <div class="team-photo">
+        <img
+          src="https://i.postimg.cc/02ttMfGc/B93AD2D7-FC46-41F6-8549-267AC8F03FC1.png"
+          alt="Mirian Ramos"
+        >
+      </div>
+      <h3>Mirian Ramos</h3>
+      <p>Financeiro</p>
+      <button type="button" onclick="openFinanceModal()">
+        Falar com o financeiro
+      </button>
+    </article>
+
+  </div>
+
+</section>
+
+<!-- LOCALIZAÇÃO -->
+<section class="section location-section" id="localizacao">
+
+  <div class="container location-grid">
+
+    <div class="reveal">
+
+      <div class="eyebrow">Visite nossa loja</div>
+
+      <h2 class="section-title">
+        Estamos esperando por você.
+      </h2>
+
+      <p class="section-description" style="margin-left:0">
+        Venha conhecer nosso espaço e conferir de perto
+        nossa seleção de produtos.
+      </p>
+
+      <div class="location-card" style="margin-top:25px">
+
+        <h3>Jussotica</h3>
+
+        <p><strong>Endereço</strong></p>
+
+        <p>
+          Rua Santa Fé, número 212 S,
+          Centro, Lucas do Rio Verde - MT.
+        </p>
+
+        <p><strong>Atendimento</strong></p>
+
+        <p>
+          Entre em contato com nossa equipe
+          para consultar horários e disponibilidade.
+        </p>
+
+        <div style="margin-top:22px">
+          <a
+            class="btn"
+            href="https://www.google.com/maps/dir/?api=1&destination=-13.068666%2C-55.924055"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Como chegar
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="reveal reveal-delay-1">
+
+      <div class="location-map">
+        <iframe
+          src="https://www.google.com/maps?q=-13.068666,-55.924055&z=17&output=embed"
+          title="Mapa de localização da Jussotica em Lucas do Rio Verde"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+        ></iframe>
+      </div>
+
+      <div class="location-map-caption">
+        <p>Jussotica — Lucas do Rio Verde, Mato Grosso</p>
+
+        <a
+          href="https://www.google.com/maps/dir/?api=1&destination=-13.068666%2C-55.924055"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Abrir rota no Google Maps
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+<!-- RODAPÉ -->
+<footer>
+
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div>
+        <h3>Jussotica</h3>
+        <p>Estilo, cuidado e personalidade em cada detalhe.</p>
+      </div>
+
+      <div>
+        <h3>Navegação</h3>
+
+        <div class="footer-links">
+          <a href="#sobre">Nossa história</a>
+          <a href="#produtos">Produtos</a>
+          <a href="#equipe">Nossa equipe</a>
+          <a href="#localizacao">Localização</a>
+        </div>
+      </div>
+
+      <div>
+        <h3>Atendimento</h3>
+
+        <div class="footer-links">
+          <a href="#atendimento" onclick="openSalesModal();return false">
+            Fale com uma vendedora
+          </a>
+
+          <a href="#financeiro" onclick="openFinanceModal();return false">
+            Financeiro
+          </a>
+
+          <a href="#equipe">
+            Gerência e técnica óptica
+          </a>
+
+          <p>Rua Santa Fé, 212 S — Centro</p>
+          <p>Lucas do Rio Verde - MT</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      © <span id="year"></span> Jussotica. Todos os direitos reservados.
+    </div>
+
+  </div>
+
+</footer>
+
+<!-- MODAL DE ATENDIMENTO -->
+<div
+  class="modal-overlay"
+  id="salesModal"
+  onclick="overlayClose(event)"
+>
+
+  <div
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+
+    <button
+      class="modal-close"
+      type="button"
+      onclick="closeSalesModal()"
+      aria-label="Fechar"
+    >×</button>
+
+    <div id="modalContent"></div>
+
+  </div>
+
+</div>
+
+<!-- ASSISTENTE VIRTUAL ANA -->
+<button
+  class="assistant-button"
+  id="assistantButton"
+  type="button"
+  aria-label="Abrir assistente virtual Ana"
+  aria-expanded="false"
+>
+
+  <img
+    id="assistantPhoto"
+    src=""
+    alt="Ana, assistente virtual"
+    hidden
+  >
+
+  <span class="assistant-initials" id="assistantInitials">
+    ANA
+  </span>
+
+</button>
+
+<div class="assistant-panel" id="assistantPanel">
+
+  <div class="assistant-head">
+
+    <strong>Assistente Ana</strong>
+
+    <button
+      type="button"
+      onclick="toggleAssistant()"
+      aria-label="Fechar assistente"
+    >×</button>
+
+  </div>
+
+  <div class="assistant-content">
+
+    <div id="faqHome">
+
+      <p>Olá! Sou a Ana, assistente virtual da Jussotica. Como posso ajudar?</p>
+
+      <div class="faq-list">
+
+        <button type="button" onclick="showFaq('produtos')">
+          Quais produtos encontro na loja?
+        </button>
+
+        <button type="button" onclick="showFaq('garantia')">
+          Como funciona a garantia?
+        </button>
+
+        <button type="button" onclick="showFaq('trocas')">
+          Como faço uma troca?
+        </button>
+
+        <button type="button" onclick="showFaq('conserto')">
+          Vocês fazem consertos?
+        </button>
+
+        <button type="button" onclick="showFaq('localizacao')">
+          Onde fica a loja?
+        </button>
+
+        <button type="button" onclick="showFaq('financeiro')">
+          Como falo com o financeiro?
+        </button>
+
+        <button type="button" onclick="showFaq('vendedora')">
+          Quero falar com uma vendedora.
+        </button>
+
+        <button type="button" onclick="showFaq('gerencia')">
+          Quero conhecer a gerente.
+        </button>
+
+      </div>
+
+    </div>
+
+    <div class="faq-answer" id="faqAnswer"></div>
+
+    <button
+      class="assistant-back"
+      id="faqBack"
+      type="button"
+      onclick="backFaq()"
+      style="display:none"
+    >
+      Voltar às perguntas
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+"use strict";
+
+/* =========================================
+   CONFIGURAÇÕES E CONTATOS
+========================================= */
+
+const contacts = Object.freeze({
+  "Ana Júlia": "556535495804",
+  "Ana Lívia": "5565999105542",
+  "Alessandra": "556599680364",
+  "Regiane": "556535491703",
+  "Mirian Ramos": "5565984363680"
+});
+
+/* FOTO ORIGINAL DA ASSISTENTE ANA */
+
+const ANA_PHOTO_URL =
+  "https://i.postimg.cc/rw63DFBp/342FC28E-0EE8-4DC0-8B53-431E4D04CFC6.jpg";
+
+/* COORDENADAS DA LOJA */
+
+const STORE_LOCATION = Object.freeze({
+  latitude: -13.068666,
+  longitude: -55.924055
+});
+
+const STORE_MAP_URL =
+  "https://www.google.com/maps/dir/?api=1&destination=" +
+  STORE_LOCATION.latitude + "%2C" +
+  STORE_LOCATION.longitude;
+
+/* PRODUTOS DISPONÍVEIS */
+
+const salesCategories = [
+  "Óculos de sol",
+  "Óculos de grau",
+  "Óculos de grau infantil",
+  "Óculos de sol infantil",
+  "Lentes de contato com grau",
+  "Lentes de contato coloridas",
+  "Lentes de contato coloridas com grau",
+  "Bomba e cuia para chimarrão",
+  "Bolsas",
+  "Joias",
+  "Semijoias",
+  "Prata 925",
+  "Perfume importado feminino",
+  "Perfume importado masculino",
+  "Esportivos femininos",
+  "Esportivos masculinos",
+  "Relógios femininos",
+  "Relógios masculinos",
+  "Outros produtos"
+];
+
+/* SERVIÇOS DISPONÍVEIS */
+
+const serviceCategories = [
+  "Consertos e manutenção de óculos",
+  "Ajustes de armação",
+  "Outros serviços"
+];
+
+/*
+  ASSOCIA AS CATEGORIAS JÁ EXISTENTES NO SITE
+  ÀS OPÇÕES DETALHADAS DO NOVO FORMULÁRIO.
+*/
+
+const categoryMapping = {
+  "Óculos de sol": "Óculos de sol",
+  "Óculos de grau": "Óculos de grau",
+  "Acessórios": "",
+  "Joias e semijoias": "Joias",
+  "Relógios": "",
+  "Bolsas": "Bolsas",
+  "Moda esportiva": "",
+  "Perfumes importados": "",
+  "Chimarrão": "Bomba e cuia para chimarrão",
+  "Lentes de contato": "",
+  "Presentes": "",
+  "Consertos e manutenção": "Consertos e manutenção de óculos"
+};
+
+/* =========================================
+   ELEMENTOS E ESTADO
+========================================= */
+
+const modal = document.getElementById("salesModal");
+const modalContent = document.getElementById("modalContent");
+
+let selectedPerson = "";
+let selectedCategory = "";
+let serviceType = "vendas";
+
+/* =========================================
+   FOTO DA ASSISTENTE
+========================================= */
+
+function configureAssistantPhoto(){
+
+  const photo = document.getElementById("assistantPhoto");
+  const initials = document.getElementById("assistantInitials");
+
+  if(!photo || !initials) return;
+
+  photo.hidden = true;
+  initials.style.display = "block";
+
+  photo.onload = function(){
+    photo.hidden = false;
+    initials.style.display = "none";
+  };
+
+  photo.onerror = function(){
+    photo.hidden = true;
+    initials.style.display = "block";
+  };
+
+  photo.src = ANA_PHOTO_URL;
+
+}
+
+configureAssistantPhoto();
+
+/* =========================================
+   ANIMAÇÕES AO ROLAR A PÁGINA
+========================================= */
+
+function configureScrollAnimations(){
+
+  const elements = document.querySelectorAll(
+    ".section-title, .section-description, .eyebrow, " +
+    ".about-image, .about-copy, .benefit, " +
+    ".category-card, .experience-card, " +
+    ".team-card, .contact-banner-inner, " +
+    ".location-card, .location-map"
+  );
+
+  if(
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    !("IntersectionObserver" in window)
+  ){
+    return;
+  }
+
+  try{
+
+    const observer = new IntersectionObserver((entries, observerInstance) => {
+
+      entries.forEach(entry => {
+
+        if(entry.isIntersecting){
+
+          entry.target.classList.remove("reveal-pending");
+          entry.target.classList.add("is-visible");
+
+          observerInstance.unobserve(entry.target);
+
+        }
+
+      });
+
+    },{
+      threshold:0.08,
+      rootMargin:"0px 0px -25px 0px"
+    });
+
+    elements.forEach((element,index) => {
+
+      element.classList.add("reveal");
+
+      if(
+        element.matches(
+          ".category-card, .experience-card, .team-card"
+        )
+      ){
+
+        const delay = index % 3;
+
+        if(delay === 1){
+          element.classList.add("reveal-delay-1");
+        }
+
+        if(delay === 2){
+          element.classList.add("reveal-delay-2");
+        }
+
+      }
+
+      element.classList.add("reveal-pending");
+
+      observer.observe(element);
+
+    });
+
+  }catch(error){
+
+    elements.forEach(element => {
+      element.classList.remove("reveal-pending");
+      element.classList.add("is-visible");
+    });
+
+    console.warn("Animações desativadas:",error);
+
+  }
+
+}
+
+configureScrollAnimations();
+
+/* =========================================
+   EFEITO DO CABEÇALHO AO ROLAR
+========================================= */
+
+const siteHeader = document.getElementById("siteHeader");
+
+function updateHeader(){
+
+  if(window.scrollY > 20){
+    siteHeader.classList.add("scrolled");
+  }else{
+    siteHeader.classList.remove("scrolled");
+  }
+
+}
+
+window.addEventListener("scroll",updateHeader,{passive:true});
+updateHeader();
+
+/* =========================================
+   ABRIR E FECHAR MODAIS
+========================================= */
+
+function openSalesModal(category = ""){
+
+  serviceType = "vendas";
+  selectedPerson = "";
+
+  selectedCategory = categoryMapping[category] || (
+    salesCategories.includes(category) ||
+    serviceCategories.includes(category)
+      ? category
+      : ""
+  );
+
+  showSalespeople();
+
+  modal.classList.add("active");
+  document.body.style.overflow = "hidden";
+
+}
+
+function openFinanceModal(){
+
+  serviceType = "financeiro";
+  selectedPerson = "Mirian Ramos";
+  selectedCategory = "";
+
+  showFinanceQuiz();
+
+  modal.classList.add("active");
+  document.body.style.overflow = "hidden";
+
+}
+
+function closeSalesModal(){
+
+  modal.classList.remove("active");
+  document.body.style.overflow = "";
+
+}
+
+function overlayClose(event){
+
+  if(event.target === modal){
+    closeSalesModal();
+  }
+
+}
+
+/* =========================================
+   ESCAPE DE TEXTO
+========================================= */
+
+function escapeHTML(value){
+
+  return String(value).replace(/[&<>"']/g,character => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[character]);
+
+}
+
+/* =========================================
+   ESCOLHA DE PROFISSIONAIS
+========================================= */
+
+function showSalespeople(){
+
+  modalContent.innerHTML = `
+
+    <div class="step-indicator">
+      Atendimento personalizado
+    </div>
+
+    <h2 id="modalTitle">
+      Com quem deseja falar?
+    </h2>
+
+    <p class="modal-subtitle">
+      Escolha uma profissional para iniciar seu atendimento.
+      ${selectedCategory
+        ? "<br>Categoria selecionada: <strong>" + escapeHTML(selectedCategory) + "</strong>"
+        : ""}
+    </p>
+
+    <div class="sales-grid">
+
+      <button class="sales-option" type="button" onclick="chooseSalesperson('Ana Júlia')">
+        <img src="https://i.postimg.cc/bJjGmxTn/IMG-2811.jpg" alt="Ana Júlia">
+        <div>
+          <strong>Ana Júlia</strong>
+          <span>Atendimento e vendas</span>
+        </div>
+      </button>
+
+      <button class="sales-option" type="button" onclick="chooseSalesperson('Ana Lívia')">
+        <img src="https://i.postimg.cc/XqLyGr9N/IMG-2825.jpg" alt="Ana Lívia">
+        <div>
+          <strong>Ana Lívia</strong>
+          <span>Atendimento e vendas</span>
+        </div>
+      </button>
+
+      <button class="sales-option" type="button" onclick="chooseSalesperson('Alessandra')">
+        <img src="https://i.postimg.cc/y8MWNm2w/IMG-2823.jpg" alt="Alessandra">
+        <div>
+          <strong>Alessandra</strong>
+          <span>Atendimento e vendas</span>
+        </div>
+      </button>
+
+      <button class="sales-option" type="button" onclick="chooseSalesperson('Regiane')">
+        <img src="https://i.postimg.cc/htdPNJh7/IMG-2812.jpg" alt="Regiane">
+        <div>
+          <strong>Regiane</strong>
+          <span>Técnica óptica e vendas</span>
+        </div>
+      </button>
+
+      <!-- NOVA OPÇÃO: MIRIAN RAMOS - FINANCEIRO -->
+      <button class="sales-option" type="button" onclick="chooseSalesperson('Mirian Ramos')">
+        <img
+          src="https://i.postimg.cc/02ttMfGc/B93AD2D7-FC46-41F6-8549-267AC8F03FC1.png"
+          alt="Mirian Ramos"
+        >
+        <div>
+          <strong>Mirian Ramos</strong>
+          <span>Caixa e Financeiro</span>
+        </div>
+      </button>
+
+    </div>
+
+    <div class="modal-actions">
+      <button class="back-button" type="button" onclick="closeSalesModal()">
+        Cancelar
+      </button>
+    </div>
+
+  `;
+
+}
+
+/* =========================================
+   ESCOLHA DE PROFISSIONAL
+========================================= */
+
+function chooseSalesperson(name){
+
+  if(!Object.prototype.hasOwnProperty.call(contacts,name)){
+    alert("Profissional não disponível para seleção.");
+    return;
+  }
+
+  selectedPerson = name;
+
+  /*
+    SE A PESSOA ESCOLHIDA FOR MIRIAN,
+    ABRE O FORMULÁRIO FINANCEIRO.
+    AS DEMAIS PROFISSIONAIS CONTINUAM
+    COM O FORMULÁRIO NORMAL DE VENDAS.
+  */
+
+  if(name === "Mirian Ramos"){
+
+    serviceType = "financeiro";
+    selectedCategory = "";
+
+    showFinanceQuiz();
+
+    modal.classList.add("active");
+    document.body.style.overflow = "hidden";
+
+    return;
+
+  }
+
+  serviceType = "vendas";
+
+  modal.classList.add("active");
+  document.body.style.overflow = "hidden";
+
+  showSalesQuiz();
+
+}
+
+/* =========================================
+   FORMULÁRIO DE VENDAS
+========================================= */
+
+function showSalesQuiz(){
+
+  const isService = serviceCategories.includes(selectedCategory);
+
+  const initialType = isService
+    ? "servico"
+    : (selectedCategory ? "produto" : "");
+
+  modalContent.innerHTML = `
+
+    <div class="step-indicator">
+      Atendimento personalizado
+    </div>
+
+    <h2 id="modalTitle">
+      Vamos começar?
+    </h2>
+
+    <p class="modal-subtitle">
+      Conte um pouquinho sobre o que você procura.
+      Atendimento com ${escapeHTML(selectedPerson)}.
+    </p>
+
+    <div class="form-group">
+
+      <label for="interestType">
+        O que você procura?
+      </label>
+
+      <select
+        id="interestType"
+        onchange="updateSalesInterestOptions()"
+        required
+      >
+
+        <option value="">Selecione uma opção</option>
+
+        <option value="produto" ${initialType === "produto" ? "selected" : ""}>
+          Quero adquirir um produto
+        </option>
+
+        <option value="servico" ${initialType === "servico" ? "selected" : ""}>
+          Preciso de um serviço
+        </option>
+
+      </select>
+
+    </div>
+
+    <div
+      class="form-group"
+      id="salesInterestGroup"
+      ${initialType ? "" : "hidden"}
+    >
+
+      <label for="productInterest" id="salesInterestLabel">
+        ${initialType === "servico"
+          ? "Qual serviço deseja?"
+          : "Qual produto procura?"}
+      </label>
+
+      <select id="productInterest" required>
+        <option value="">Selecione uma opção</option>
+      </select>
+
+    </div>
+
+    <div class="form-group">
+
+      <label for="customerName">
+        Como podemos chamar você?
+      </label>
+
+      <input
+        id="customerName"
+        type="text"
+        maxlength="80"
+        autocomplete="name"
+        placeholder="Seu nome"
+        required
+      >
+
+    </div>
+
+    <div class="form-group">
+
+      <label for="customerMessage">
+        Deseja deixar algum detalhe? (opcional)
+      </label>
+
+      <textarea
+        id="customerMessage"
+        rows="3"
+        maxlength="1000"
+        placeholder="Conte um pouco mais..."
+      ></textarea>
+
+    </div>
+
+    <div class="modal-actions">
+
+      <button class="back-button" type="button" onclick="showSalespeople()">
+        Voltar
+      </button>
+
+      <button class="btn" type="button" onclick="sendSalesMessage()">
+        Continuar no WhatsApp
+      </button>
+
+    </div>
+
+  `;
+
+  if(initialType){
+    updateSalesInterestOptions();
+  }
+
+}
+
+/* ATUALIZA AS OPÇÕES DE PRODUTOS E SERVIÇOS */
+
+function updateSalesInterestOptions(){
+
+  const type = document.getElementById("interestType").value;
+  const group = document.getElementById("salesInterestGroup");
+  const label = document.getElementById("salesInterestLabel");
+  const select = document.getElementById("productInterest");
+
+  if(!type){
+
+    group.hidden = true;
+    select.innerHTML = '<option value="">Selecione uma opção</option>';
+
+    return;
+
+  }
+
+  group.hidden = false;
+
+  const options = type === "produto"
+    ? salesCategories
+    : serviceCategories;
+
+  label.textContent = type === "produto"
+    ? "Qual produto deseja conhecer ou adquirir?"
+    : "Qual serviço deseja solicitar?";
+
+  select.innerHTML =
+    '<option value="">Selecione uma opção</option>' +
+    options.map(item =>
+      `<option value="${escapeHTML(item)}">${escapeHTML(item)}</option>`
+    ).join("");
+
+  if(options.includes(selectedCategory)){
+    select.value = selectedCategory;
+  }
+
+}
+
+/* ENVIO DE MENSAGEM DE VENDAS */
+
+function sendSalesMessage(){
+
+  const type = document.getElementById("interestType").value;
+  const interest = document.getElementById("productInterest").value;
+  const name = document.getElementById("customerName").value.trim();
+  const detail = document.getElementById("customerMessage").value.trim();
+
+  if(!type){
+
+    alert("Informe se deseja adquirir um produto ou solicitar um serviço.");
+
+    document.getElementById("interestType").focus();
+
+    return;
+
+  }
+
+  if(!interest){
+
+    alert("Selecione o produto ou serviço desejado.");
+
+    document.getElementById("productInterest").focus();
+
+    return;
+
+  }
+
+  if(!name){
+
+    alert("Informe seu nome para continuar.");
+
+    document.getElementById("customerName").focus();
+
+    return;
+
+  }
+
+  if(!Object.prototype.hasOwnProperty.call(contacts,selectedPerson)){
+
+    alert("Selecione uma vendedora válida.");
+
+    showSalespeople();
+
+    return;
+
+  }
+
+  const typeLabel = type === "produto"
+    ? "Produto"
+    : "Serviço";
+
+  const message =
+
+`Olá, ${selectedPerson}! Tudo bem?
+
+Meu nome é ${name}.
+
+Tipo de atendimento: ${typeLabel}.
+Interesse: ${interest}.
+
+${detail ? "Detalhes adicionais: " + detail : ""}
+
+Estou entrando em contato pelo site da Jussotica.`;
+
+  openWhatsApp(selectedPerson,message);
+
+}
+
+/* =========================================
+   ATENDIMENTO FINANCEIRO
+========================================= */
+
+function showFinanceQuiz(){
+
+  modalContent.innerHTML = `
+
+    <div class="step-indicator">
+      Atendimento financeiro
+    </div>
+
+    <h2 id="modalTitle">
+      Como podemos ajudar?
+    </h2>
+
+    <p class="modal-subtitle">
+      Responda às perguntas para encaminhar sua mensagem
+      diretamente para Mirian Ramos.
+    </p>
+
+    <div class="form-group">
+
+      <label for="financeSubject">
+        Qual tipo de serviço você procura?
+      </label>
+
+      <select
+        id="financeSubject"
+        onchange="updateFinanceNameField()"
+        required
+      >
+
+        <option value="">Selecione uma opção</option>
+
+        <option>Informações sobre pagamento</option>
+        <option>Parcelamento</option>
+        <option>Comprovante ou cobrança</option>
+        <option>Dúvida sobre compra</option>
+        <option>Nota fiscal</option>
+        <option>Outro assunto financeiro</option>
+
+      </select>
+
+    </div>
+
+    <div class="form-group">
+
+      <label for="financeName" id="financeNameLabel">
+        Seu nome
+      </label>
+
+      <input
+        id="financeName"
+        type="text"
+        maxlength="120"
+        autocomplete="name"
+        placeholder="Digite seu nome"
+        required
+      >
+
+    </div>
+
+    <div class="form-group">
+
+      <label for="financeDetail">
+        Explique brevemente (opcional)
+      </label>
+
+      <textarea
+        id="financeDetail"
+        rows="3"
+        maxlength="1000"
+        placeholder="Escreva sua mensagem..."
+      ></textarea>
+
+    </div>
+
+    <div class="modal-actions">
+
+      <button class="back-button" type="button" onclick="showSalespeople()">
+        Voltar
+      </button>
+
+      <button class="btn" type="button" onclick="sendFinanceMessage()">
+        Continuar no WhatsApp
+      </button>
+
+    </div>
+
+  `;
+
+}
+
+/* ALTERA O CAMPO DE NOME PARA PAGAMENTOS */
+
+function updateFinanceNameField(){
+
+  const subject = document.getElementById("financeSubject").value;
+  const label = document.getElementById("financeNameLabel");
+  const input = document.getElementById("financeName");
+
+  const requiresFullName = [
+    "Informações sobre pagamento",
+    "Parcelamento",
+    "Comprovante ou cobrança"
+  ].includes(subject);
+
+  if(requiresFullName){
+
+    label.textContent = "Nome completo";
+    input.placeholder = "Digite seu nome completo";
+
+  }else{
+
+    label.textContent = "Seu nome";
+    input.placeholder = "Digite seu nome";
+
+  }
+
+}
+
+/* ENVIO FINANCEIRO */
+
+function sendFinanceMessage(){
+
+  const subject = document.getElementById("financeSubject").value;
+  const name = document.getElementById("financeName").value.trim();
+  const detail = document.getElementById("financeDetail").value.trim();
+
+  if(!subject){
+
+    alert("Selecione o tipo de serviço financeiro.");
+
+    document.getElementById("financeSubject").focus();
+
+    return;
+
+  }
+
+  if(!name){
+
+    alert("Informe seu nome para continuar.");
+
+    document.getElementById("financeName").focus();
+
+    return;
+
+  }
+
+  const requiresFullName = [
+    "Informações sobre pagamento",
+    "Parcelamento",
+    "Comprovante ou cobrança"
+  ].includes(subject);
+
+  if(requiresFullName && name.split(/\s+/).length < 2){
+
+    alert("Para assuntos de pagamento, informe seu nome completo.");
+
+    document.getElementById("financeName").focus();
+
+    return;
+
+  }
+
+  const message =
+
+`Olá, Mirian Ramos! Tudo bem?
+
+Nome: ${name}.
+
+Tipo de serviço: ${subject}.
+
+${detail ? "Detalhes: " + detail : ""}
+
+Entrei em contato pelo site da Jussotica.`;
+
+  openWhatsApp("Mirian Ramos",message);
+
+}
+
+/* =========================================
+   WHATSAPP — ENCAMINHAMENTO
+========================================= */
+
+function openWhatsApp(person,message){
+
+  if(!Object.prototype.hasOwnProperty.call(contacts,person)){
+
+    alert("Contato não cadastrado.");
+
+    return;
+
+  }
+
+  const number = String(contacts[person]).replace(/\D/g,"");
+
+  if(!/^\d{12,13}$/.test(number)){
+
+    alert(
+      "O número de WhatsApp de " + person +
+      " está incompleto ou em formato inválido. Verifique o cadastro do telefone."
+    );
+
+    return;
+
+  }
+
+  const url =
+    "https://wa.me/" +
+    number +
+    "?text=" +
+    encodeURIComponent(message);
+
+  closeSalesModal();
+
+  window.location.assign(url);
+
+}
+
+/* =========================================
+   CATEGORIAS CLICÁVEIS
+========================================= */
+
+document.querySelectorAll(".category-card").forEach(card => {
+
+  card.addEventListener("click",() => {
+
+    const category = card.dataset.category || "";
+
+    openSalesModal(category);
+
+  });
+
+});
+
+/* =========================================
+   MENU MOBILE
+========================================= */
+
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+
+menuToggle.addEventListener("click",() => {
+
+  const isOpen = mainNav.classList.toggle("open");
+
+  menuToggle.setAttribute("aria-expanded",String(isOpen));
+
+  menuToggle.setAttribute(
+    "aria-label",
+    isOpen ? "Fechar menu" : "Abrir menu"
+  );
+
+});
+
+document.querySelectorAll("#mainNav a").forEach(link => {
+
+  link.addEventListener("click",() => {
+
+    mainNav.classList.remove("open");
+
+    menuToggle.setAttribute("aria-expanded","false");
+
+    menuToggle.setAttribute("aria-label","Abrir menu");
+
+  });
+
+});
+
+/* =========================================
+   ASSISTENTE VIRTUAL ANA
+========================================= */
+
+const faqAnswers = {
+
+  produtos:
+  "A Jussotica trabalha com óculos de sol e de grau, lentes de contato, acessórios, joias e semijoias, bolsas, relógios, moda esportiva, perfumes importados, artigos para chimarrão e outros produtos. Nossa equipe pode ajudar você a consultar a disponibilidade.",
+
+  garantia:
+  "As condições de garantia dependem do produto e das regras aplicáveis à compra. Para consultar seu caso, entre em contato com nossa equipe e tenha em mãos as informações da compra.",
+
+  trocas:
+  "Para verificar a possibilidade de troca, fale com nossa equipe informando o produto e a data da compra. As condições dependem do tipo de produto e das regras aplicáveis.",
+
+  conserto:
+  "Podemos orientar você sobre consertos e manutenção de óculos. Escolha uma profissional para explicar o que aconteceu com seu produto.",
+
+  localizacao:
+  "Estamos na Rua Santa Fé, número 212 S, Centro, Lucas do Rio Verde - MT.",
+
+  financeiro:
+  "O atendimento financeiro é realizado por Mirian Ramos. Você pode iniciar uma conversa pelo botão abaixo.",
+
+  vendedora:
+  "Nossa equipe está pronta para atender você. Clique abaixo para escolher uma profissional.",
+
+  gerencia:
+  "Nathália é a gerente e técnica óptica responsável da Jussotica. Para conhecer nossa equipe, acesse a seção de equipe no site."
+
+};
+
+/* ABRIR E FECHAR ASSISTENTE */
+
+function toggleAssistant(){
+
+  const panel = document.getElementById("assistantPanel");
+  const button = document.getElementById("assistantButton");
+
+  const isOpen = panel.classList.toggle("active");
+
+  button.setAttribute("aria-expanded",String(isOpen));
+
+}
+
+document.getElementById("assistantButton").addEventListener("click",toggleAssistant);
+
+/* RESPOSTAS DA ANA */
+
+function showFaq(topic){
+
+  if(!Object.prototype.hasOwnProperty.call(faqAnswers,topic)){
+    return;
+  }
+
+  document.getElementById("faqHome").style.display = "none";
+
+  const answer = document.getElementById("faqAnswer");
+
+  answer.classList.add("active");
+  answer.replaceChildren();
+
+  const paragraph = document.createElement("p");
+
+  paragraph.textContent = faqAnswers[topic];
+
+  answer.appendChild(paragraph);
+
+  if(topic === "financeiro"){
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "assistant-whatsapp";
+    button.textContent = "Falar com Mirian Ramos";
+
+    button.addEventListener("click",() => {
+
+      toggleAssistant();
+
+      openFinanceModal();
+
+    });
+
+    answer.appendChild(button);
+
+  }
+
+  else if(topic === "vendedora" || topic === "conserto"){
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "assistant-whatsapp";
+    button.textContent = "Escolher uma profissional";
+
+    button.addEventListener("click",() => {
+
+      toggleAssistant();
+
+      openSalesModal();
+
+    });
+
+    answer.appendChild(button);
+
+  }
+
+  else if(topic === "localizacao"){
+
+    const link = document.createElement("a");
+
+    link.className = "assistant-whatsapp";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.href = STORE_MAP_URL;
+    link.textContent = "Ver rota para a loja";
+
+    answer.appendChild(link);
+
+  }
+
+  else if(topic === "gerencia"){
+
+    const link = document.createElement("a");
+
+    link.className = "assistant-whatsapp";
+    link.href = "#equipe";
+    link.textContent = "Conhecer a equipe";
+
+    link.addEventListener("click",() => {
+
+      toggleAssistant();
+
+      backFaq();
+
+    });
+
+    answer.appendChild(link);
+
+  }
+
+  document.getElementById("faqBack").style.display = "inline-block";
+
+}
+
+/* VOLTAR ÀS PERGUNTAS */
+
+function backFaq(){
+
+  document.getElementById("faqAnswer").classList.remove("active");
+
+  document.getElementById("faqAnswer").replaceChildren();
+
+  document.getElementById("faqHome").style.display = "block";
+
+  document.getElementById("faqBack").style.display = "none";
+
+}
+
+/* =========================================
+   FINALIZAÇÃO
+========================================= */
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+/* FECHAR COM ESC */
+
+document.addEventListener("keydown",event => {
+
+  if(event.key === "Escape"){
+
+    closeSalesModal();
+
+    document.getElementById("assistantPanel").classList.remove("active");
+
+    document.getElementById("assistantButton").setAttribute("aria-expanded","false");
+
+  }
+
+});
+</script>
+
+</body>
+</html>
